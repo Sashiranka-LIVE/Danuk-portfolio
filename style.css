@@ -40,6 +40,13 @@ h1{font-size:clamp(48px,min(10.4vw,22svh),190px);line-height:.88;letter-spacing:
 .hint{margin-top:.7em;font-weight:450}
 .back{color:var(--paper);opacity:0;justify-content:flex-end}
 .back .wordmark{position:absolute;width:1px;height:1px;opacity:0}
+/* the SD signature, the original artwork, in the free space under the wordmark (whose place is set in js/wall.js) */
+.sign{flex:1;min-height:0;display:flex;align-items:center;justify-content:flex-end;margin:calc(19svh + 15.6vw - 64px) 0 0;padding:20px 0 28px}
+.sign img{display:block;width:min(100%,440px);height:100%;max-height:230px;object-fit:contain;object-position:right center;clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.5,0,.2,1)}
+.in .sign img,.no3d .sign img{clip-path:inset(0)}
+@media(min-width:1100px) and (min-aspect-ratio:1/1){.sign{position:absolute;right:var(--g);bottom:clamp(28px,6vh,64px);margin:0;padding:0}.sign img{width:min(30vw,520px);height:auto;max-height:38svh}}
+@media(max-width:900px) and (orientation:portrait){.sign{margin-top:calc(20svh + 22.3vw - 73px)}}
+.no3d .sign{position:static;margin:0;padding:0 0 40px;justify-content:flex-start}.no3d .sign img{width:min(70%,360px);height:auto;object-position:left center}
 .role{max-width:44em}
 .role h2{font-size:clamp(32px,4.4vw,64px)}
 .role p{max-width:35em;margin-top:.9em;font-size:clamp(17px,1.35vw,20px)}
@@ -189,4 +196,4 @@ footer img{width:180px}
   .front .end{background:var(--paper)}
   .no3d .still{--v:min(112vw,68svh);width:var(--v);max-width:none;height:auto;top:calc(100svh - var(--v)*.95 - 84px);right:calc(50vw - var(--v)/2)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.sign img{transition:none}html{scroll-behavior:auto}}
