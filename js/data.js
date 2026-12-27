@@ -1,0 +1,36 @@
+// Everything about the projects and skills. Edit here; the page follows.
+export const PROJECTS = [
+  { id: 'hazard', kind: 'phone', tab: 'HazardNet', name: 'HazardNet, disaster app', image: 'img/screen-hazard.webp',
+    text: 'A final year team project for Sri Lanka. The app shows flood and landslide risk where you are, finds safer routes and sends an SOS. I worked on the donations and rescue camps.',
+    made: 'Flutter, Spring Boot, Python, MySQL', code: 'https://github.com/DanukBiyanwila/HazardNet' },
+  { id: 'estate', kind: 'laptop', tab: 'LamaEstate', name: 'LamaEstate, property web app', image: 'img/screen-estate.webp',
+    text: 'A property site where people search homes to buy or rent, sign in and chat with each other in real time.',
+    made: 'MongoDB, Express, React, Node.js', code: 'https://github.com/DanukBiyanwila/Real-Estate-Agency-Web-Application-MERN-stack' },
+  { id: 'traffic', kind: 'phone', tab: 'TrafficRacing2', name: 'TrafficRacing2', game: true,
+    text: 'An Android game. Change lanes, stay clear of the yellow cars and beat your own high score. It gets faster as you go, and you can play it right here.',
+    made: 'Kotlin, Android Studio, SharedPreferences', code: 'https://github.com/DanukBiyanwila/TrafficRacing2---Android-Mobile-game',
+    note: 'This is a browser version with the original artwork and rules.' },
+  { id: 'tail', kind: 'laptop', tab: 'TailWaggers', name: 'TailWaggers, pet care site', image: 'img/screen-tail.webp',
+    text: 'A pet care website about dogs, cats, birds and fish, with products, a contact form and a feedback form that the site’s owner manages from an admin area.',
+    made: 'HTML, CSS, JavaScript, PHP, MySQL', code: 'https://github.com/DanukBiyanwila/TailWaggers-Pet-Care-System' },
+  { id: 'tour', kind: 'laptop', tab: 'TourLink', name: 'TourLink, tourism management', image: 'img/screen-tour.webp',
+    text: 'A team project that gives tour guides and drivers a place to work freelance. Travellers book hotels, guides and drivers, and Spring Security protects their accounts.',
+    made: 'Spring Boot (Java), Angular, MySQL', code: 'https://github.com/DanukBiyanwila/TourLink-SpringBoot-Project' },
+];
+// logo: file in img/tools, used: ids of the projects above, size and face adjust how the logo sits on its block
+export const SKILLS = [
+  { name: 'JavaScript', logo: 'javascript', used: ['estate', 'tail'], size: 1, face: '#f0db4f' },
+  { name: 'React', logo: 'react', used: ['estate'], size: .74 },
+  { name: 'Angular', logo: 'angular', used: ['tour'] },
+  { name: 'Flutter', logo: 'flutter', used: ['hazard'], size: .64 },
+  { name: 'HTML', logo: 'html5', used: ['tail', 'estate', 'tour'], size: .68 },
+  { name: 'CSS', logo: 'css3', used: ['tail', 'estate', 'tour'], size: .68 },
+  { name: 'Node.js', logo: 'nodejs', used: ['estate'], size: .68 },
+  { name: 'Express', logo: 'express', used: ['estate'], size: .7 },
+  { name: 'Spring Boot', logo: 'springboot', used: ['hazard', 'tour'], size: .68 },
+  { name: 'PHP', logo: 'php', used: ['tail'], size: .8 },
+  { name: 'Python', logo: 'python', used: ['hazard'], size: .66 },
+  { name: 'Kotlin', logo: 'kotlin', used: ['traffic'], size: .7 },
+  { name: 'MySQL', logo: 'mysql', used: ['hazard', 'tour', 'tail'], size: .86 },
+  { name: 'MongoDB', logo: 'mongodb', used: ['estate'], size: .74 },
+];

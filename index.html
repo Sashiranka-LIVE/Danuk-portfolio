@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danuk Biyanwila</title>
+<meta name="description" content="Danuk Biyanwila is a full stack developer at DEVELOGENZ (Pvt) Ltd in Sri Lanka, building websites, web apps and mobile apps.">
+<meta name="claude:search" content="The portfolio website of Danuk Biyanwila, a full stack developer in Sri Lanka. It opens on a 3D tile wall lit teal and red, then shows projects on 3D laptops and phones, a playable traffic racing game, toy blocks for each tool, education, common questions and contact details.">
+<link rel="canonical" href="https://sashiranka-live.github.io/Danuk-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Danuk Biyanwila, full stack developer">
+<meta property="og:description" content="Websites, web apps and mobile apps. A 3D interactive portfolio.">
+<meta property="og:url" content="https://sashiranka-live.github.io/Danuk-portfolio/">
+<meta property="og:image" content="https://sashiranka-live.github.io/Danuk-portfolio/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0c0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff4226' d='M0 0h32v32H0z'/%3E%3Cpath fill='%230c0c0b' d='M8 7h7a9 9 0 0 1 0 18H8zm5 5v8h2a4 4 0 0 0 0-8z'/%3E%3Ccircle cx='27' cy='23' r='2.4' fill='%23f6f3ec'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/danuk-portrait.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="js/wall.js">
+<link rel="modulepreload" href="js/three.min.js">
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="name" href="#home">Danuk Biyanwila</a>
+  <button class="toggle" id="toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#path">Path</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="stage" id="home" aria-label="Introduction">
+    <div class="pin">
+      <img class="still" src="img/danuk-portrait.webp" alt="Portrait of Danuk Biyanwila in an open-collared shirt, facing the camera, lit teal from the left and red from the right" width="1287" height="1222" fetchpriority="high" decoding="sync">
+      <canvas id="wall" aria-hidden="true"></canvas>
+      <div class="side front" id="front">
+        <h1>Danuk<br>Biyanwila<span class="end"></span></h1>
+        <div class="lede">
+          <p>Full stack developer at DEVELOGENZ (Pvt) Ltd. I build websites, web apps and mobile apps.</p>
+          <p class="hint">Move over the photo, or tap it.</p>
+        </div>
+      </div>
+      <div class="side back" id="back">
+        <img class="wordmark" src="img/develogenz-wordmark.svg" alt="DEVELOGENZ (Pvt) Ltd" width="643" height="143">
+        <div class="role">
+          <h2>Full stack developer</h2>
+          <p>DEVELOGENZ is a software studio in Colombo. It makes websites, apps and business systems for companies in Sri Lanka, and this is where I work.</p>
+        </div>
+      </div>
+    </div>
+    <script>
+    // Where the portrait stands, in screen pixels. The plain photo is placed here at once,
+    // and js/wall.js puts the 3D one on the same spot, so nobody sees the change-over.
+    function portraitBox(W, H) {
+      var h1 = document.querySelector('#front h1'), lede = document.querySelector('#front .lede'), ratio = 1222/1287;
+      if (W <= 900 && H > W) { // phones and tablets held upright: under the name, above the text
+        var top = h1.offsetTop + h1.offsetHeight + 64, foot = H - lede.offsetHeight + 14;
+        var w = Math.min(W*1.5, Math.max(W*1.1, (foot - top + W*.05)/ratio));
+        return { width: w, left: (W - w)/2 - w*.015, foot: foot, ratio: ratio };
+      }
+      var pw = Math.min(H*.98/ratio, W*.68);
+      return { width: pw, left: W*1.05 - pw, foot: H*1.03, ratio: ratio };
+    }
+    (function () {
+      var pin = document.querySelector('.pin'), still = document.querySelector('.still');
+      function place() {
+        var b = portraitBox(pin.clientWidth, pin.clientHeight);
+        still.style.setProperty('--w', b.width + 'px'); still.style.setProperty('--x', b.left + 'px'); still.style.setProperty('--y', b.foot - b.width*b.ratio + 'px');
+      }
+      place(); addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place);
+    })();
+    </script>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-text">
+      <h2>I make websites that stay with you<span class="end"></span></h2>
+      <p>I’m a developer from Divulapitiya, Sri Lanka. I studied information technology at SLIIT. It started with an interest in animation and structure, and it grew into building whole products for the web and for phones.</p>
+      <p>A good website is more than text and pictures. It has to work, feel like your brand and be easy to use. So I don’t start from a standard template. I build it around what you want to say.</p>
+      <dl>
+        <div><dt>Based in</dt><dd>Divulapitiya, Sri Lanka</dd></div>
+        <div><dt>Works at</dt><dd>DEVELOGENZ (Pvt) Ltd</dd></div>
+        <div><dt>Speaks</dt><dd>Sinhala and English</dd></div>
+      </dl>
+    </div>
+    <img src="img/danuk-cafe.webp" alt="Danuk Biyanwila sitting at a café table beside a brick wall" width="1348" height="936" loading="lazy">
+  </section>
+
+  <section class="projects" id="projects">
+    <h2>Projects you can turn around<span class="end"></span></h2>
+    <div class="show">
+      <div class="device" id="device">
+        <canvas id="devices" tabindex="0" role="img" aria-label="3D model of the selected project on its screen. Drag to turn it."></canvas>
+        <img class="flat" id="flat" alt="">
+        <button class="step prev" id="prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="step next" id="next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="info" id="info" aria-live="polite"></div>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Choose a project"></div>
+  </section>
+
+  <section class="skills" id="skills">
+    <div class="skills-head">
+      <h2>Tools I build with<span class="end"></span></h2>
+      <p>Tap a block to see where I used it.<span class="only3d"> Grab one and throw it if you like.</span></p>
+    </div>
+    <div class="box">
+      <canvas id="blocks" aria-hidden="true"></canvas>
+      <div class="tool" id="tool" aria-live="polite"></div>
+      <button class="again" id="again" type="button">Drop them again</button>
+    </div>
+    <ul class="names" id="names" aria-label="Tools"></ul>
+  </section>
+
+  <section class="path" id="path">
+    <h2>How I got here<span class="end"></span></h2>
+    <ol>
+      <li class="now"><span class="when">Now</span><div><h3>Full stack developer</h3><p>DEVELOGENZ (Pvt) Ltd, Colombo</p></div></li>
+      <li><span class="when">2025 to 2026</span><div><h3>HazardNet, final year research project</h3><p>Donation management and rescue camps, in a team of four</p></div></li>
+      <li><span class="when">From 2022</span><div><h3>BSc (Hons) in Information Technology</h3><p>Sri Lanka Institute of Information Technology (SLIIT), Malabe</p></div></li>
+      <li><span class="when">2012 to 2021</span><div><h3>Ordinary Level and Advanced Level</h3><p>Bandaranayake College, Gampaha</p></div></li>
+    </ol>
+    <div class="certs">
+      <h3>Certificates</h3>
+      <ul>
+        <li>Programming in Python<span>University of Moratuwa</span></li>
+        <li>Java Explorer<span>Oracle University</span></li>
+        <li>Career Essentials in Software Development<span>Microsoft</span></li>
+        <li>Productivity with Generative AI<span>Microsoft</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq" id="questions">
+    <h2>Before you write to me<span class="end"></span></h2>
+    <div class="asks">
+      <details open><summary>What can you do for me?</summary><p>Custom websites and apps: front-end development, animation, UX design, search optimisation and the systems behind them.</p></details>
+      <details><summary>Who will I be working with?</summary><p>With me, directly. I handle the project myself, from the first call through design and development to delivery.</p></details>
+      <details><summary>Can I bring my own design?</summary><p>Yes. Send me a Figma file, an Adobe XD file or a rough sketch, and I’ll turn it into a fast website that matches it closely.</p></details>
+      <details><summary>How long does a project take?</summary><p>A typical website takes 2 to 6 weeks, depending on its size. You get a detailed timeline in our first conversation.</p></details>
+      <details><summary>How does it work?</summary><p>We start with a call about your brand, goals and audience. Then come wireframes and design, development, testing and launch. You see regular updates and can give feedback at every stage.</p></details>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Let’s make something people remember.</h2>
+    <div class="reach">
+      <div class="mail">
+        <a href="mailto:danukbiyan@gmail.com">danukbiyan@gmail.com</a>
+        <button id="copy" type="button">Copy email</button>
+      </div>
+      <a class="phone" href="tel:+94764250917">+94 76 425 0917</a>
+    </div>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/danukbiyanwila/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/DanukBiyanwila" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.instagram.com/_danuk_biyanwila_/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.facebook.com/Danuk.biyanwila/" target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <img src="img/develogenz-wordmark.svg" alt="DEVELOGENZ (Pvt) Ltd" width="643" height="143">
+  <p>© 2026 Danuk Biyanwila</p>
+</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
