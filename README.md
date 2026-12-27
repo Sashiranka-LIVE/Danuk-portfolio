@@ -5,7 +5,7 @@ To see it on a computer, run `npx serve` in this folder (opening index.html dire
 
 - `index.html`: the page text
 - `js/data.js`: projects and skills
-- `js/wall.js`: the hero. A 3D tile wall lit teal and red, with the portrait (`img/danuk-portrait.webp`) in front of it. `img/danuk-relief.png` holds its depth (red channel) and soft outline for the shadows (green channel)
+- `js/wall.js`: the hero. A 3D tile wall lit teal and red, with the portrait (`img/danuk-hero.webp`) in front of it. `img/danuk-hero-relief.png` holds its depth (red channel) and soft outline for the shadows (green channel)
 - `js/devices.js`: the 3D laptops and phones
 - `js/blocks.js`: the 3D blocks in "Tools I build with"; logos are in `img/tools`
 - `js/game.js`: TrafficRacing2, playable in the browser (road, bike and car artwork from the Android project)

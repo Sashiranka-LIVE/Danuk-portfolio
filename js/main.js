@@ -76,7 +76,7 @@ async function start() {
   probe.getExtension('WEBGL_lose_context')?.loseContext();
   // the hero comes first; the rest of the 3D is fetched meanwhile and set up after it is on screen
   const rest = Promise.all([import('./devices.js'), import('./game.js'), import('./blocks.js')]); rest.catch(() => {});
-  const { createWall } = await import('./wall.js');
+  const { createWall } = await import('./wall.js?v=2');
   await document.fonts?.ready;
   wall = await createWall($('wall'), { calm }); wall.build(); paint();
   pin.addEventListener('pointermove', e => wall?.move(e)); pin.addEventListener('pointerleave', () => wall?.leave());

@@ -95,7 +95,7 @@ void main(){
 const ease = t => { t = Math.max(0, Math.min(1, t)); return t*t*(3 - 2*t); };
 
 export async function createWall(canvas, { calm }) {
-  const [photo, map, word] = await Promise.all(['img/danuk-portrait.webp', 'img/danuk-relief.png', 'img/develogenz-wordmark.svg'].map(image));
+  const [photo, map, word] = await Promise.all(['img/danuk-hero.webp', 'img/danuk-hero-relief.png', 'img/develogenz-wordmark.svg'].map(image));
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = T.LinearSRGBColorSpace; // colours pass straight through
   renderer.setClearColor(INK);
