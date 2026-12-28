@@ -11,7 +11,7 @@ To see it on a computer, run `npx serve` in this folder (opening index.html dire
 - `js/game.js`: TrafficRacing2, playable in the browser (road, bike and car artwork from the Android project)
 - `style.css`: brand colours (ink #0c0c0b, paper #f6f3ec, red #ff4226) and layout
 
-`js/three.min.js` is three.js 0.187.0 (MIT) and `js/cannon.min.js` is cannon-es 0.20.0 (MIT). Logo files come from Devicon (MIT) and Simple Icons (CC0); the logos are trademarks of their owners. Poppins and Archivo are SIL OFL fonts.
+`js/three.min.js` is three.js 0.187.0 (MIT) and `js/cannon.min.js` is cannon-es 0.20.0 (MIT). Logo files come from Devicon (MIT) and Simple Icons (CC0); the logos are trademarks of their owners. Text is set in SF Pro on Apple devices and in Inter (SIL OFL) elsewhere.
 
 ## Hosting
 

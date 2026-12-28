@@ -34,7 +34,7 @@ export function createGame(onChange) {
     const before = s.cars.length; s.cars = s.cars.filter(c => c.y < GH + CAR[1]);
     if (s.cars.length < before) { s.score += before - s.cars.length; s.speed = 1 + Math.floor(s.score/8); onChange(s); }
   }
-  const words = (t, y, size, fill = '#0c0c0b') => { g.font = `700 ${size}px Poppins, Arial`; g.textAlign = 'center'; g.fillStyle = fill; g.fillText(t, GW/2, y); };
+  const words = (t, y, size, fill = '#0c0c0b') => { g.font = `700 ${size}px -apple-system, BlinkMacSystemFont, Inter, Arial`; g.textAlign = 'center'; g.fillStyle = fill; g.fillText(t, GW/2, y); };
   const middle = lane => LANE*(lane + .5) + (1 - lane)*14; // the road picture has a verge on both sides
   function draw() {
     if (!ready) return;
@@ -44,7 +44,7 @@ export function createGame(onChange) {
     g.save(); g.translate(middle(s.x), FOOT - BIKE[1]/2); g.rotate((s.lane - s.x)*.3); g.drawImage(art.bike, -BIKE[0]/2, -BIKE[1]/2, ...BIKE); g.restore();
     if (s.state === 'play') {
       g.fillStyle = '#0c0c0bcc'; g.fillRect(0, 0, GW, 104);
-      g.font = '600 20px Poppins, Arial'; g.fillStyle = '#f6f3ec'; g.textAlign = 'left'; g.fillText(`Score ${s.score}`, 26, 84); g.textAlign = 'right'; g.fillText(`Speed ${s.speed}`, GW - 26, 84);
+      g.font = '600 20px -apple-system, BlinkMacSystemFont, Inter, Arial'; g.fillStyle = '#f6f3ec'; g.textAlign = 'left'; g.fillText(`Score ${s.score}`, 26, 84); g.textAlign = 'right'; g.fillText(`Speed ${s.speed}`, GW - 26, 84);
     } else if (s.state === 'over') {
       g.fillStyle = '#ff4226'; g.fillRect(0, 210, GW, 230);
       words(`${s.score} ${s.score === 1 ? 'car' : 'cars'} passed`, 296, 34); words(`Best ${s.best}`, 344, 24); words('Tap to play again', 402, 22);
