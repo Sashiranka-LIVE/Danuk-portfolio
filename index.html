@@ -17,8 +17,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff4226' d='M0 0h32v32H0z'/%3E%3Cpath fill='%230c0c0b' d='M8 7h7a9 9 0 0 1 0 18H8zm5 5v8h2a4 4 0 0 0 0-8z'/%3E%3Ccircle cx='27' cy='23' r='2.4' fill='%23f6f3ec'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/danuk-hero.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=3">
-<link rel="modulepreload" href="js/wall.js?v=2">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="modulepreload" href="js/wall.js?v=5">
 <link rel="modulepreload" href="js/three.min.js">
 </head>
 <body>
@@ -44,8 +44,7 @@
       <div class="side front" id="front">
         <h1>Danuk<br>Biyanwila<span class="end"></span></h1>
         <div class="lede">
-          <p>Full stack developer at DEVELOGENZ (Pvt) Ltd. I build websites, web apps and mobile apps.</p>
-          <p class="hint">Move over the photo, or tap it.</p>
+          <p>Full stack developer at DEVELOGENZ.</p>
         </div>
       </div>
       <div class="side back" id="back">
@@ -53,7 +52,7 @@
         <div class="sign"><img src="img/sd-sign.svg" alt="SD signature" width="1437" height="739"></div>
         <div class="role">
           <h2>Full stack developer</h2>
-          <p>DEVELOGENZ is a software studio in Colombo. It makes websites, apps and business systems for companies in Sri Lanka, and this is where I work.</p>
+          <p>A software studio in Colombo for websites, apps and business systems.</p>
         </div>
       </div>
     </div>
@@ -84,11 +83,9 @@
   <section class="about" id="about">
     <div class="about-text">
       <h2>I make websites that stay with you<span class="end"></span></h2>
-      <p>I’m a developer from Divulapitiya, Sri Lanka. I studied information technology at SLIIT. It started with an interest in animation and structure, and it grew into building whole products for the web and for phones.</p>
-      <p>A good website is more than text and pictures. It has to work, feel like your brand and be easy to use. So I don’t start from a standard template. I build it around what you want to say.</p>
+      <p>I’m a developer from Divulapitiya who studied IT at SLIIT. I build each site around what you want to say, not from a template.</p>
       <dl>
         <div><dt>Based in</dt><dd>Divulapitiya, Sri Lanka</dd></div>
-        <div><dt>Works at</dt><dd>DEVELOGENZ (Pvt) Ltd</dd></div>
         <div><dt>Speaks</dt><dd>Sinhala and English</dd></div>
       </dl>
     </div>
@@ -101,8 +98,6 @@
       <div class="device" id="device">
         <canvas id="devices" tabindex="0" role="img" aria-label="3D model of the selected project on its screen. Drag to turn it."></canvas>
         <img class="flat" id="flat" alt="">
-        <button class="step prev" id="prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="step next" id="next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <div class="info" id="info" aria-live="polite"></div>
     </div>
@@ -112,12 +107,11 @@
   <section class="skills" id="skills">
     <div class="skills-head">
       <h2>Tools I build with<span class="end"></span></h2>
-      <p>Tap a block to see where I used it.<span class="only3d"> Grab one and throw it if you like.</span></p>
     </div>
     <div class="box">
       <canvas id="blocks" aria-hidden="true"></canvas>
       <div class="tool" id="tool" aria-live="polite"></div>
-      <button class="again" id="again" type="button">Drop them again</button>
+      <button class="again" id="again" type="button" aria-label="Drop the blocks again" title="Drop the blocks again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6.200M20 4.500V11h-6.500"/></svg></button>
     </div>
     <ul class="names" id="names" aria-label="Tools"></ul>
   </section>
@@ -126,8 +120,8 @@
     <h2>How I got here<span class="end"></span></h2>
     <ol>
       <li class="now"><span class="when">Now</span><div><h3>Full stack developer</h3><p>DEVELOGENZ (Pvt) Ltd, Colombo</p></div></li>
-      <li><span class="when">2025 to 2026</span><div><h3>HazardNet, final year research project</h3><p>Donation management and rescue camps, in a team of four</p></div></li>
-      <li><span class="when">From 2022</span><div><h3>BSc (Hons) in Information Technology</h3><p>Sri Lanka Institute of Information Technology (SLIIT), Malabe</p></div></li>
+      <li><span class="when">2025 to 2026</span><div><h3>HazardNet, final year research project</h3><p>In a team of four</p></div></li>
+      <li><span class="when">From 2022</span><div><h3>BSc (Hons) in Information Technology</h3><p>SLIIT, Malabe</p></div></li>
       <li><span class="when">2012 to 2021</span><div><h3>Ordinary Level and Advanced Level</h3><p>Bandaranayake College, Gampaha</p></div></li>
     </ol>
     <div class="certs">
@@ -144,11 +138,9 @@
   <section class="faq" id="questions">
     <h2>Before you write to me<span class="end"></span></h2>
     <div class="asks">
-      <details open><summary>What can you do for me?</summary><p>Custom websites and apps: front-end development, animation, UX design, search optimisation and the systems behind them.</p></details>
-      <details><summary>Who will I be working with?</summary><p>With me, directly. I handle the project myself, from the first call through design and development to delivery.</p></details>
-      <details><summary>Can I bring my own design?</summary><p>Yes. Send me a Figma file, an Adobe XD file or a rough sketch, and I’ll turn it into a fast website that matches it closely.</p></details>
-      <details><summary>How long does a project take?</summary><p>A typical website takes 2 to 6 weeks, depending on its size. You get a detailed timeline in our first conversation.</p></details>
-      <details><summary>How does it work?</summary><p>We start with a call about your brand, goals and audience. Then come wireframes and design, development, testing and launch. You see regular updates and can give feedback at every stage.</p></details>
+      <details open><summary>What can you do for me?</summary><p>Custom websites and apps, from design and animation to the systems behind them.</p></details>
+      <details><summary>Can I bring my own design?</summary><p>Yes. A Figma file, an Adobe XD file or a rough sketch is enough.</p></details>
+      <details><summary>How long does it take?</summary><p>Usually 2 to 6 weeks for a website, with regular updates from me along the way.</p></details>
     </div>
   </section>
 
@@ -157,7 +149,7 @@
     <div class="reach">
       <div class="mail">
         <a href="mailto:danukbiyan@gmail.com">danukbiyan@gmail.com</a>
-        <button id="copy" type="button">Copy email</button>
+        <button id="copy" type="button">Copy</button>
       </div>
       <a class="phone" href="tel:+94764250917">+94 76 425 0917</a>
     </div>
@@ -174,6 +166,6 @@
   <img src="img/develogenz-wordmark.svg" alt="DEVELOGENZ (Pvt) Ltd" width="643" height="143">
   <p>© 2026 Danuk Biyanwila</p>
 </footer>
-<script type="module" src="js/main.js?v=2"></script>
+<script type="module" src="js/main.js?v=5"></script>
 </body>
 </html>

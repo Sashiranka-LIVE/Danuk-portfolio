@@ -118,7 +118,7 @@ export async function createWall(canvas, { calm }) {
   }));
   person.frustumCulled = false; person.renderOrder = 1;
   const stand = new T.Group(); stand.add(person); scene.add(stand);
-  let mesh, W = 0, H = 0, px = 16, cols = 0, rows = 0, dist = 1, rect = null, tall = false;
+  let mesh, W = 0, H = 0, px = 16, cols = 0, rows = 0, dist = 1, rect = null, tall = false, sharp = 2.5;
 
   function build() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -140,7 +140,7 @@ export async function createWall(canvas, { calm }) {
 
     // the wordmark on the back
     const ww = tall ? W - 40 : W*.7, wh = ww*143/643, wat = { x: tall ? 20 : W*.044, y: tall ? H*.2 : H*.19 };
-    const k = Math.min(devicePixelRatio || 1, 2, 2600/ow);
+    const k = Math.min(devicePixelRatio || 1, 3, 3600/ow);
     const rear = document.createElement('canvas'); rear.width = Math.round(ow*k); rear.height = Math.round(oh*k);
     const r = rear.getContext('2d'); r.fillStyle = INK; r.fillRect(0, 0, rear.width, rear.height);
     r.scale(k, k); r.drawImage(word, ox + wat.x, oy + wat.y, ww, wh);
@@ -163,7 +163,7 @@ export async function createWall(canvas, { calm }) {
     mesh = new T.Mesh(geo, material); mesh.frustumCulled = false; scene.add(mesh);
     uniforms.backMap.value = plainMap(rear, true);
     uniforms.grid.value.set(cols, rows);
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, tall ? 2 : 1.75));
+    renderer.setPixelRatio(sharp = Math.min(devicePixelRatio || 1, sharp));
     renderer.setSize(W, H, false);
     camera.aspect = W/H; camera.updateProjectionMatrix();
   }
@@ -186,8 +186,11 @@ export async function createWall(canvas, { calm }) {
     tap(e) { const [x, y] = place(e); uniforms.taps.value.splice(nextTap*4, 4, x, y, 0, 1); nextTap = (nextTap + 1) % 4; },
     frame(dt, time, flip) {
       const u = uniforms, v = u.pointer.value, q = 1 - Math.exp(-dt*7), slow = 1 - Math.exp(-dt*3.4);
-      // slower phones: after a second of low frame rate, draw fewer pixels
-      if (frames < 45 && u.intro.value >= 1) { spent += dt; if (++frames === 45 && spent/45 > .03) renderer.setPixelRatio(1); }
+      // slower phones: after a second of low frame rate, draw fewer pixels, one step at a time
+      if (sharp > 1.5 && frames < 45 && u.intro.value >= 1) {
+        spent += dt;
+        if (++frames === 45 && spent/45 > .03) { renderer.setPixelRatio(sharp = Math.max(1.5, sharp - .5)); frames = spent = 0; }
+      }
       u.time.value = time; u.flip.value = flip;
       if (u.intro.value < 1) u.intro.value = Math.min(1, u.intro.value + dt/1.9);
       v.x += (spot.x - v.x)*q; v.y += (spot.y - v.y)*q; v.z += (spot.on - v.z)*q;

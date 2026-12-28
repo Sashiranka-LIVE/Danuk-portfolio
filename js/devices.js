@@ -47,17 +47,21 @@ export function createDevices(canvas, projects, { calm, game, onPick, onPlay }) 
 
   let now = 0, W = 0, H = 0, zoom = 1, dirty = true, spin = 0, tilt = 0, playing = false, down = null, turnT = 0;
   const vel = { s: 0 }, ray = new T.Raycaster(), v2 = new T.Vector2();
-  function size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); camera.aspect = w/h; const fit = Math.max(8.2, 4.75/2/Math.tan(Math.PI/12)/camera.aspect); zoom = Math.min(1.65, 2*fit*Math.tan(Math.PI/12)*.9/2.95); camera.position.set(0, .5, fit); camera.lookAt(0, .02, 0); camera.updateProjectionMatrix(); dirty = true; }
+  function size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 3)); renderer.setSize(w, h, false); camera.aspect = w/h; const fit = Math.max(8.2, 4.75/2/Math.tan(Math.PI/12)/camera.aspect); zoom = Math.min(1.65, 2*fit*Math.tan(Math.PI/12)*.9/2.95); camera.position.set(0, .5, fit); camera.lookAt(0, .02, 0); camera.updateProjectionMatrix(); dirty = true; }
   const cast = e => { const b = canvas.getBoundingClientRect(); v2.set((e.clientX - b.left)/b.width*2 - 1, -((e.clientY - b.top)/b.height*2 - 1)); ray.setFromCamera(v2, camera); return ray.intersectObjects(hits)[0]; };
   const slide = e => { const h = cast(e); if (h && h.object === items[now].body.userData.glass) game.to(h.uv.x); };
-  canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, far: 0 }; if (playing) slide(e); });
+  canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, x0: e.clientX, at: e.timeStamp, far: 0 }; if (playing) slide(e); });
   addEventListener('pointermove', e => {
     if (playing) { if (e.target === canvas) slide(e); return; }
     if (!down) return;
     const dx = e.clientX - down.x, dy = e.clientY - down.y; down.x = e.clientX; down.y = e.clientY; down.far += Math.abs(dx) + Math.abs(dy);
     spin += dx*.0085; vel.s = dx*.0085; if (e.pointerType === 'mouse') tilt = Math.max(-.5, Math.min(.6, tilt + dy*.005)); dirty = true;
   });
-  addEventListener('pointerup', e => { if (down && down.far < 7 && e.target === canvas) { const h = cast(e); if (h) { const i = h.object.userData.i; if (i !== now) onPick(i); else if (projects[i].game && !playing) onPlay(); } } down = null; });
+  addEventListener('pointerup', e => {
+    const far = down ? e.clientX - down.x0 : 0;
+    // a quick swipe brings the next one forward; a slow drag turns the one in front
+    if (down && !playing && e.timeStamp - down.at < 320 && Math.abs(far) > 45) { down = null; onPick(now - Math.sign(far)); return; }
+    if (down && down.far < 7 && e.target === canvas) { const h = cast(e); if (h) { const i = h.object.userData.i; if (i !== now) onPick(i); else if (projects[i].game && !playing) onPlay(); } } down = null; });
   addEventListener('pointercancel', () => { down = null; });
 
   const damp = (a, b, k, dt) => a + (b - a)*(calm ? 1 : 1 - Math.exp(-k*dt));

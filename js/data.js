@@ -1,20 +1,20 @@
 // Everything about the projects and skills. Edit here; the page follows.
 export const PROJECTS = [
   { id: 'hazard', kind: 'phone', tab: 'HazardNet', name: 'HazardNet, disaster app', image: 'img/screen-hazard.webp',
-    text: 'A final year team project for Sri Lanka. The app shows flood and landslide risk where you are, finds safer routes and sends an SOS. I worked on the donations and rescue camps.',
+    text: 'Shows flood and landslide risk, finds safer routes and sends an SOS. I built the donations and rescue camps.',
     made: 'Flutter, Spring Boot, Python, MySQL', code: 'https://github.com/DanukBiyanwila/HazardNet' },
   { id: 'estate', kind: 'laptop', tab: 'LamaEstate', name: 'LamaEstate, property web app', image: 'img/screen-estate.webp',
-    text: 'A property site where people search homes to buy or rent, sign in and chat with each other in real time.',
+    text: 'Search homes to buy or rent, and chat in real time.',
     made: 'MongoDB, Express, React, Node.js', code: 'https://github.com/DanukBiyanwila/Real-Estate-Agency-Web-Application-MERN-stack' },
   { id: 'traffic', kind: 'phone', tab: 'TrafficRacing2', name: 'TrafficRacing2', game: true,
-    text: 'An Android game. Change lanes, stay clear of the yellow cars and beat your own high score. It gets faster as you go, and you can play it right here.',
+    text: 'Change lanes, dodge the yellow cars and beat your high score.',
     made: 'Kotlin, Android Studio, SharedPreferences', code: 'https://github.com/DanukBiyanwila/TrafficRacing2---Android-Mobile-game',
-    note: 'This is a browser version with the original artwork and rules.' },
+    note: 'Browser version, original artwork.' },
   { id: 'tail', kind: 'laptop', tab: 'TailWaggers', name: 'TailWaggers, pet care site', image: 'img/screen-tail.webp',
-    text: 'A pet care website about dogs, cats, birds and fish, with products, a contact form and a feedback form that the site’s owner manages from an admin area.',
+    text: 'A pet care site with products, forms and an admin area.',
     made: 'HTML, CSS, JavaScript, PHP, MySQL', code: 'https://github.com/DanukBiyanwila/TailWaggers-Pet-Care-System' },
   { id: 'tour', kind: 'laptop', tab: 'TourLink', name: 'TourLink, tourism management', image: 'img/screen-tour.webp',
-    text: 'A team project that gives tour guides and drivers a place to work freelance. Travellers book hotels, guides and drivers, and Spring Security protects their accounts.',
+    text: 'Travellers book hotels, guides and drivers. A team project.',
     made: 'Spring Boot (Java), Angular, MySQL', code: 'https://github.com/DanukBiyanwila/TourLink-SpringBoot-Project' },
 ];
 // logo: file in img/tools, used: ids of the projects above, size and face adjust how the logo sits on its block

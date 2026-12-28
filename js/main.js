@@ -1,4 +1,4 @@
-import { PROJECTS, SKILLS } from './data.js';
+import { PROJECTS, SKILLS } from './data.js?v=5';
 const $ = id => document.getElementById(id), root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -30,17 +30,16 @@ $('tabs').innerHTML = PROJECTS.map((p, i) => `<button type="button" id="tab-${p.
 function show(i, scroll = true) {
   now = (i + PROJECTS.length) % PROJECTS.length; stop();
   const p = PROJECTS[now];
-  $('info').innerHTML = `<h3>${p.name}</h3><p>${p.text}</p><p class="made">${p.made}</p>${p.note ? `<p class="note">${p.note}</p>` : ''}<div class="acts">${p.game && devices ? '<button class="btn main" id="play" type="button">Play the game</button>' : ''}<a class="btn" href="${p.code}" target="_blank" rel="noopener">See the code</a></div>`;
+  $('info').innerHTML = `<h3>${p.name}</h3><p>${p.text}</p><p class="made">${p.made}</p>${p.note ? `<p class="note">${p.note}</p>` : ''}<div class="acts">${p.game && devices ? '<button class="btn main" id="play" type="button">Play</button>' : ''}<a class="btn" href="${p.code}" target="_blank" rel="noopener">Code</a></div>`;
   [...$('tabs').children].forEach((b, k) => { b.setAttribute('aria-pressed', k === now); if (k === now && scroll) $('tabs').scrollTo({ left: b.offsetLeft - 24, behavior: calm ? 'auto' : 'smooth' }); });
   $('flat').src = p.image || 'img/game-road.webp'; $('flat').alt = `Screen of ${p.name}`;
   $('devices').setAttribute('aria-label', `3D ${p.kind} showing ${p.name}. Drag or use the arrow keys to turn it.`);
   $('play')?.addEventListener('click', play);
   devices?.pick(now);
 }
-function play() { if (!devices) return; playing = true; game.start(); devices.play(true); $('device').classList.add('playing'); $('devices').focus({ preventScroll: true }); const b = $('play'); if (b) b.textContent = 'Stop the game'; b?.addEventListener('click', stop, { once: true }); $('device').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }
-function stop() { if (!playing) return; playing = false; game.stop(); devices.play(false); $('device').classList.remove('playing'); const b = $('play'); if (b) { const c = b.cloneNode(); c.textContent = 'Play the game'; b.replaceWith(c); c.addEventListener('click', play); } }
+function play() { if (!devices) return; playing = true; game.start(); devices.play(true); $('device').classList.add('playing'); $('devices').focus({ preventScroll: true }); const b = $('play'); if (b) b.textContent = 'Stop'; b?.addEventListener('click', stop, { once: true }); $('device').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }
+function stop() { if (!playing) return; playing = false; game.stop(); devices.play(false); $('device').classList.remove('playing'); const b = $('play'); if (b) { const c = b.cloneNode(); c.textContent = 'Play'; b.replaceWith(c); c.addEventListener('click', play); } }
 $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
-$('prev').addEventListener('click', () => show(now - 1)); $('next').addEventListener('click', () => show(now + 1));
 $('devices').addEventListener('keydown', e => {
   const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault();
   if (playing) game.s.key = d; else devices.turn(d*.25);
@@ -51,8 +50,8 @@ $('devices').addEventListener('pointerdown', () => { if (playing && game.s.state
 /* contact */
 $('copy').addEventListener('click', async e => {
   const b = e.currentTarget;
-  try { await navigator.clipboard.writeText('danukbiyan@gmail.com'); b.textContent = 'Email copied'; } catch { b.textContent = 'Press and hold the address to copy'; }
-  setTimeout(() => { b.textContent = 'Copy email'; }, 2500);
+  try { await navigator.clipboard.writeText('danukbiyan@gmail.com'); b.textContent = 'Copied'; } catch { b.textContent = 'Hold the address'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 2500);
 });
 
 /* 3D, with plain pictures when WebGL is missing */
@@ -75,8 +74,8 @@ async function start() {
   if (!probe) throw new Error('no WebGL');
   probe.getExtension('WEBGL_lose_context')?.loseContext();
   // the hero comes first; the rest of the 3D is fetched meanwhile and set up after it is on screen
-  const rest = Promise.all([import('./devices.js'), import('./game.js'), import('./blocks.js')]); rest.catch(() => {});
-  const { createWall } = await import('./wall.js?v=2');
+  const rest = Promise.all([import('./devices.js?v=5'), import('./game.js'), import('./blocks.js?v=5')]); rest.catch(() => {});
+  const { createWall } = await import('./wall.js?v=5');
   await document.fonts?.ready;
   wall = await createWall($('wall'), { calm }); wall.build(); paint();
   pin.addEventListener('pointermove', e => wall?.move(e)); pin.addEventListener('pointerleave', () => wall?.leave());

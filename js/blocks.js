@@ -75,7 +75,7 @@ export function createBlocks(canvas, skills, { calm, onPick }) {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h || (w === W && h === H)) return;
     W = w; H = h; unit = Math.max(74, Math.min(148, w/4.8, w/8.2 + 30));
     dist = H/unit/2/Math.tan(FOV*Math.PI/360) + SIDE/2; half = W/unit/2 - .12; low = -H/unit/2 + .16;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false);
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 3)); renderer.setSize(w, h, false);
     camera.aspect = w/h; camera.updateProjectionMatrix();
     floor.position.y = ground.position.y = low; sideL.position.x = -half; sideR.position.x = half;
     [ground, sideL, sideR].forEach(b => { b.aabbNeedsUpdate = true; });
